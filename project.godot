@@ -16,7 +16,8 @@ config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [autoload]
 
-GameState="*uid://cpsr5r0ddhe4k"
+GameState="*res://scripts/autoload/game_state.gd"
+SaveManager="*res://scripts/autoload/save_manager.gd"
 
 [display]
 
