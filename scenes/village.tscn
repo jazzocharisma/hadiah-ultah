@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/follow_camera.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/test_ui.gd" id="3"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.62, 0.8, 0.92, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.45
+
+[sub_resource type="StandardMaterial3D" id="grass"]
+albedo_color = Color(0.42, 0.66, 0.34, 1)
+
+[sub_resource type="StandardMaterial3D" id="wall"]
+albedo_color = Color(0.85, 0.55, 0.4, 1)
+
+[sub_resource type="StandardMaterial3D" id="dirt"]
+albedo_color = Color(0.72, 0.6, 0.38, 1)
+
+[node name="Village" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-50, -30, 0)
+light_energy = 0.8
+
+[node name="Floor" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.5, 0)
+use_collision = true
+size = Vector3(30, 1, 30)
+material = SubResource("grass")
+
+[node name="Building" type="CSGBox3D" parent="."]
+position = Vector3(-5, 1.5, -3)
+use_collision = true
+size = Vector3(4, 3, 3)
+material = SubResource("wall")
+
+[node name="Hill" type="CSGPolygon3D" parent="."]
+position = Vector3(3, 0, -3)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 6, 3, 11, 3, 11, 0)
+depth = 4.0
+material = SubResource("dirt")
+
+[node name="Player" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0.1, 2)
+
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+current = true
+fov = 40.0
+script = ExtResource("2")
+target = NodePath("../Player")
+
+[node name="TestUI" type="CanvasLayer" parent="."]
+script = ExtResource("3")
+
+[node name="Info" type="Label" parent="TestUI"]
+offset_left = 12.0
+offset_top = 8.0
+
+[node name="Frame" type="AspectRatioContainer" parent="TestUI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+ratio = 1.7778
+
+[node name="Video" type="VideoStreamPlayer" parent="TestUI/Frame"]
+visible = false
+expand = true
