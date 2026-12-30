@@ -1,8 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://be7anp6q3x7f7"]
 
 [ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="1"]
-[ext_resource type="Script" path="res://scripts/follow_camera.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/test_ui.gd" id="3"]
+[ext_resource type="Script" uid="uid://djnvrf7lrlu6d" path="res://scripts/follow_camera.gd" id="2"]
+[ext_resource type="Script" uid="uid://by430b3aye1w8" path="res://scripts/test_ui.gd" id="3"]
+[ext_resource type="Script" uid="uid://jufd7rvcfsej" path="res://scripts/village.gd" id="4"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -11,66 +12,40 @@ ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.45
 
-[sub_resource type="StandardMaterial3D" id="grass"]
-albedo_color = Color(0.42, 0.66, 0.34, 1)
+[node name="Village" type="Node3D" unique_id=756308366]
+script = ExtResource("4")
 
-[sub_resource type="StandardMaterial3D" id="wall"]
-albedo_color = Color(0.85, 0.55, 0.4, 1)
-
-[sub_resource type="StandardMaterial3D" id="dirt"]
-albedo_color = Color(0.72, 0.6, 0.38, 1)
-
-[node name="Village" type="Node3D"]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2043088480]
 environment = SubResource("env")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-50, -30, 0)
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=247826792]
+transform = Transform3D(0.8660254, 0.38302222, -0.32139382, 0, 0.64278764, 0.76604444, 0.5, -0.66341394, 0.5566704, 0, 0, 0)
 light_energy = 0.8
 
-[node name="Floor" type="CSGBox3D" parent="."]
-position = Vector3(0, -0.5, 0)
-use_collision = true
-size = Vector3(30, 1, 30)
-material = SubResource("grass")
+[node name="Player" parent="." unique_id=1735242265 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 27)
 
-[node name="Building" type="CSGBox3D" parent="."]
-position = Vector3(-5, 1.5, -3)
-use_collision = true
-size = Vector3(4, 3, 3)
-material = SubResource("wall")
-
-[node name="Hill" type="CSGPolygon3D" parent="."]
-position = Vector3(3, 0, -3)
-use_collision = true
-polygon = PackedVector2Array(0, 0, 6, 3, 11, 3, 11, 0)
-depth = 4.0
-material = SubResource("dirt")
-
-[node name="Player" parent="." instance=ExtResource("1")]
-position = Vector3(0, 0.1, 2)
-
-[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1044814992 node_paths=PackedStringArray("target")]
 current = true
 fov = 40.0
 script = ExtResource("2")
 target = NodePath("../Player")
 
-[node name="TestUI" type="CanvasLayer" parent="."]
+[node name="TestUI" type="CanvasLayer" parent="." unique_id=816780990]
 script = ExtResource("3")
 
-[node name="Info" type="Label" parent="TestUI"]
+[node name="Info" type="Label" parent="TestUI" unique_id=300254053]
 offset_left = 12.0
 offset_top = 8.0
 
-[node name="Frame" type="AspectRatioContainer" parent="TestUI"]
+[node name="Frame" type="AspectRatioContainer" parent="TestUI" unique_id=33811032]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 ratio = 1.7778
 
-[node name="Video" type="VideoStreamPlayer" parent="TestUI/Frame"]
+[node name="Video" type="VideoStreamPlayer" parent="TestUI/Frame" unique_id=1477703453]
 visible = false
+layout_mode = 2
 expand = true
